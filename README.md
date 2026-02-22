@@ -8,6 +8,7 @@
 [![Discord](https://img.shields.io/discord/1377773249798344776?label=entrar%20no%20discord&logo=discord&style=flat)](https://discord.gg/rJq9cRJBJ6)
 [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
 [![Downloads HF](https://img.shields.io/badge/downloads-1M%2B-orange)](https://huggingface.co/ResembleAI)
+[![GitHub Stars](https://img.shields.io/github/stars/resemble-ai/chatterbox?style=flat&label=stars)](https://github.com/resemble-ai/chatterbox)
 
 _Desenvolvido com ♥️ por <a href="https://resemble.ai" target="_blank"><img width="100" alt="resemble-logo" src="https://github.com/user-attachments/assets/35cf756b-3506-4943-9c72-c05ddfa4e525" /></a>_
 
@@ -16,6 +17,14 @@ _Desenvolvido com ♥️ por <a href="https://resemble.ai" target="_blank"><img 
 ## O que é o Chatterbox?
 
 **Chatterbox** é uma família de três modelos de síntese de voz (TTS) de código aberto, estado da arte, desenvolvidos pela **Resemble AI**. Lançado sob licença **MIT** (uso comercial livre), o Chatterbox ultrapassou **1 milhão de downloads** no HuggingFace e superou soluções comerciais como ElevenLabs em testes cegos — com **63,75% de preferência dos usuários**.
+
+### Histórico de Lançamentos
+
+| Data | Evento |
+|------|--------|
+| **Maio 2025** | Lançamento do **Chatterbox** original (500M, inglês, MIT) — primeiro TTS open-source com controle de exageração emocional. Atingiu 11.000+ estrelas no GitHub em poucas semanas |
+| **Setembro 2025** | Lançamento do **Chatterbox-Multilingual** (500M, 23 idiomas) |
+| **Dezembro 2025** | Lançamento do **Chatterbox-Turbo** (350M, inglês) — avaliação Podonos publicada em 12/12/2025. Superou ElevenLabs em 63,75% de preferência |
 
 ### Por que escolher o Chatterbox?
 
@@ -83,6 +92,8 @@ Texto + Embedding de Voz (256-dim)
 - Backbone: GPT2 (Turbo / 350M) ou Llama (English & MTL / 500M)
 - Taxa de saída: 25 Hz de tokens de fala
 - Condicionado por: tokens de texto + embedding de locutor (256 dims)
+- Treinado em: **500.000 horas de áudio limpo**
+- Vocabulário: 704 tokens (inglês) / 2.454 tokens (multilingual)
 
 **S3Gen — Token-to-Audio:**
 - Decoder: `CausalMaskedDiffWithXvec` (Flow Matching)
@@ -308,6 +319,16 @@ ffmpeg -i video.mp4 -vn -ac 1 -ar 24000 \
 
 ## Performance e Requisitos de Hardware
 
+### Real-Time Factor (RTF) — Benchmark Oficial
+
+| Plataforma | RTF | Contexto |
+|-----------|:---:|----------|
+| RTX 4090 (streaming) | **0,499** | Gera 2× mais rápido que o tempo real |
+| Serviço comercial Resemble AI | — | Latência ao primeiro chunk **<200ms** |
+| Implementação streaming (open-source) | — | ~472ms ao primeiro chunk |
+
+> RTF < 1.0 = geração em tempo real. RTF 0,499 = produz 2 segundos de áudio para cada 1 segundo de processamento.
+
 ### Latência medida (GB10 Blackwell, 128 GB VRAM unificada)
 
 | Modelo | Carregamento | Geração típica | Áudio gerado |
@@ -340,9 +361,13 @@ ffmpeg -i video.mp4 -vn -ac 1 -ar 24000 \
 Todo áudio gerado pelo Chatterbox inclui automaticamente a **marca d'água neural Perth** da Resemble AI — imperceptível ao ouvido humano, mas detectável por máquina.
 
 ### Características
-- Sobrevive a compressão MP3 e edição de áudio
+- Sobrevive a compressão MP3 e edição de áudio, reamostragem, re-encoding, adição de ruído e time-stretching
 - Precisão de detecção próxima a 100%
+- Dados codificados em regiões inaudíveis do espectro (mascaramento auditivo)
 - Atende requisitos de regulação de conteúdo IA
+- Disponível como ferramenta independente: [github.com/resemble-ai/perth](https://github.com/resemble-ai/perth)
+
+> O CEO da Resemble AI, Zohaib Ahmed, prestou testemunho ao **Senado dos EUA** sobre a importância de watermarking em áudio sintético gerado por IA.
 
 ### Verificar marca d'água
 
@@ -406,6 +431,15 @@ git clone https://github.com/devnen/Chatterbox-TTS-Server
 ```bash
 # randombk/chatterbox-vllm
 git clone https://github.com/randombk/chatterbox-vllm
+```
+
+### Versão ONNX (cross-platform, sem PyTorch)
+
+O Turbo possui versão ONNX no HuggingFace, adequada para deployment em hardware sem CUDA:
+
+```bash
+# Modelo ONNX: ResembleAI/chatterbox-turbo-ONNX
+# Suporta NVIDIA (CUDA), AMD (ROCm) e CPU
 ```
 
 ---
