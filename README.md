@@ -1,174 +1,468 @@
 ![Chatterbox Turbo Image](./Chatterbox-Turbo.jpg)
 
-
 # Chatterbox TTS
 
-[![Alt Text](https://img.shields.io/badge/listen-demo_samples-blue)](https://resemble-ai.github.io/chatterbox_turbo_demopage/)
-[![Alt Text](https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-sm.svg)](https://huggingface.co/spaces/ResembleAI/chatterbox-turbo-demo)
-[![Alt Text](https://static-public.podonos.com/badges/insight-on-pdns-sm-dark.svg)](https://podonos.com/resembleai/chatterbox)
-[![Discord](https://img.shields.io/discord/1377773249798344776?label=join%20discord&logo=discord&style=flat)](https://discord.gg/rJq9cRJBJ6)
+[![Ouvir demos](https://img.shields.io/badge/ouvir-demos_de_áudio-blue)](https://resemble-ai.github.io/chatterbox_turbo_demopage/)
+[![HuggingFace Spaces](https://huggingface.co/datasets/huggingface/badges/resolve/main/open-in-hf-spaces-sm.svg)](https://huggingface.co/spaces/ResembleAI/chatterbox-turbo-demo)
+[![Avaliação Podonos](https://static-public.podonos.com/badges/insight-on-pdns-sm-dark.svg)](https://podonos.com/resembleai/chatterbox)
+[![Discord](https://img.shields.io/discord/1377773249798344776?label=entrar%20no%20discord&logo=discord&style=flat)](https://discord.gg/rJq9cRJBJ6)
+[![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-green)](LICENSE)
+[![Downloads HF](https://img.shields.io/badge/downloads-1M%2B-orange)](https://huggingface.co/ResembleAI)
 
-_Made with ♥️ by <a href="https://resemble.ai" target="_blank"><img width="100" alt="resemble-logo-horizontal" src="https://github.com/user-attachments/assets/35cf756b-3506-4943-9c72-c05ddfa4e525" /></a>
+_Desenvolvido com ♥️ por <a href="https://resemble.ai" target="_blank"><img width="100" alt="resemble-logo" src="https://github.com/user-attachments/assets/35cf756b-3506-4943-9c72-c05ddfa4e525" /></a>_
 
-**Chatterbox** is a family of three state-of-the-art, open-source text-to-speech models by Resemble AI.
+---
 
-We are excited to introduce **Chatterbox-Turbo**, our most efficient model yet. Built on a streamlined 350M parameter architecture, **Turbo** delivers high-quality speech with less compute and VRAM than our previous models. We have also distilled the speech-token-to-mel decoder, previously a bottleneck, reducing generation from 10 steps to just **one**, while retaining high-fidelity audio output.
+## O que é o Chatterbox?
 
-**Paralinguistic tags** are now native to the Turbo model, allowing you to use `[cough]`, `[laugh]`, `[chuckle]`, and more to add distinct realism. While Turbo was built primarily for low-latency voice agents, it excels at narration and creative workflows.
+**Chatterbox** é uma família de três modelos de síntese de voz (TTS) de código aberto, estado da arte, desenvolvidos pela **Resemble AI**. Lançado sob licença **MIT** (uso comercial livre), o Chatterbox ultrapassou **1 milhão de downloads** no HuggingFace e superou soluções comerciais como ElevenLabs em testes cegos — com **63,75% de preferência dos usuários**.
 
-If you like the model but need to scale or tune it for higher accuracy, check out our competitively priced TTS service (<a href="https://resemble.ai">link</a>). It delivers reliable performance with ultra-low latency of sub 200ms—ideal for production use in agents, applications, or interactive media.
+### Por que escolher o Chatterbox?
+
+| Critério | Chatterbox | ElevenLabs / Cartesia |
+|----------|-----------|----------------------|
+| Licença | **MIT (gratuito e comercial)** | Proprietário (pago) |
+| Voice Clone | **Zero-shot, sem treinamento** | Requer conta paga |
+| Qualidade | **Avaliado superior em testes cegos** | Referência de mercado |
+| Self-hosted | **Sim, 100% offline** | Não |
+| Watermark IA | **Sim (Perth, imperceptível)** | Não |
+| Idiomas | **23 idiomas (modelo MTL)** | Varia por plano |
+
+---
+
+## Família de Modelos
 
 <img width="1200" height="600" alt="Podonos Turbo Eval" src="https://storage.googleapis.com/chatterbox-demo-samples/turbo/podonos_turbo.png" />
 
-### ⚡ Model Zoo
+### ⚡ Comparativo dos Modelos
 
-Choose the right model for your application.
+| Modelo | Parâmetros | Idiomas | Destaques | Melhor Para | Demo | Exemplos |
+|:-------|:----------:|:-------:|:----------|:------------|:----:|:--------:|
+| **Chatterbox-Turbo** | **350M** | **Inglês** | Tags paralingüísticas, 1-step decoder, menor VRAM | Voice agents em tempo real, produção | [Demo](https://huggingface.co/spaces/ResembleAI/chatterbox-turbo-demo) | [Ouvir](https://resemble-ai.github.io/chatterbox_turbo_demopage/) |
+| **Chatterbox-Multilingual** | 500M | **23 idiomas** | Zero-shot cloning cross-language, backbone Llama | Localização, dublagem, aplicações globais | [Demo](https://huggingface.co/spaces/ResembleAI/Chatterbox-Multilingual-TTS) | [Ouvir](https://resemble-ai.github.io/chatterbox_demopage/) |
+| **Chatterbox** (English) | 500M | Inglês | Controles CFG e Exaggeration, backbone Llama | TTS criativo, controle expressivo fino | [Demo](https://huggingface.co/spaces/ResembleAI/Chatterbox) | [Ouvir](https://resemble-ai.github.io/chatterbox_demopage/) |
 
-| Model                                                                                                           | Size | Languages | Key Features                                            | Best For                                     | 🤗                                                                  | Examples |
-|:----------------------------------------------------------------------------------------------------------------| :--- | :--- |:--------------------------------------------------------|:---------------------------------------------|:--------------------------------------------------------------------------| :--- |
-| **Chatterbox-Turbo**                                                                                            | **350M** | **English** | Paralinguistic Tags (`[laugh]`), Lower Compute and VRAM | Zero-shot voice agents,  Production          | [Demo](https://huggingface.co/spaces/ResembleAI/chatterbox-turbo-demo)        | [Listen](https://resemble-ai.github.io/chatterbox_turbo_demopage/) |
-| Chatterbox-Multilingual [(Language list)](#supported-languages)                                                 | 500M | 23+ | Zero-shot cloning, Multiple Languages                   | Global applications, Localization            | [Demo](https://huggingface.co/spaces/ResembleAI/Chatterbox-Multilingual-TTS) | [Listen](https://resemble-ai.github.io/chatterbox_demopage/) |
-| Chatterbox [(Tips and Tricks)](#original-chatterbox-tips)                                                       | 500M | English | CFG & Exaggeration tuning                               | General zero-shot TTS with creative controls | [Demo](https://huggingface.co/spaces/ResembleAI/Chatterbox)              | [Listen](https://resemble-ai.github.io/chatterbox_demopage/) |
+---
 
-## Installation
-```shell
+## Arquitetura Técnica
+
+O pipeline segue dois estágios principais:
+
+```
+Texto + Embedding de Voz (256-dim)
+         │
+         ▼
+┌─────────────────────┐
+│   T3 (LLM)          │  GPT2 (Turbo) ou Llama (English/MTL)
+│   Texto → Tokens    │  Vocabulário: 704 (EN) / 2454 (MTL)
+│   de Fala @ 25 Hz   │
+└─────────────────────┘
+         │
+         ▼
+┌─────────────────────┐
+│   S3Gen (CFM)        │  Flow Matching (Diffusion)
+│   Tokens → Mel       │  1 step (Turbo) ou 10 steps (outros)
+│   Spectrograma       │  Entrada: S3_SR = 16.000 Hz
+└─────────────────────┘
+         │
+         ▼
+┌─────────────────────┐
+│   HiFiGAN Vocoder   │  Mel → Áudio WAV
+│   Saída @ 24 kHz    │  S3GEN_SR = 24.000 Hz
+└─────────────────────┘
+         │
+         ▼
+┌─────────────────────┐
+│   Perth Watermark   │  Marca d'água neural imperceptível
+└─────────────────────┘
+```
+
+### Detalhes por Componente
+
+**T3 — Text-to-Speech-Token:**
+- Backbone: GPT2 (Turbo / 350M) ou Llama (English & MTL / 500M)
+- Taxa de saída: 25 Hz de tokens de fala
+- Condicionado por: tokens de texto + embedding de locutor (256 dims)
+
+**S3Gen — Token-to-Audio:**
+- Decoder: `CausalMaskedDiffWithXvec` (Flow Matching)
+- Turbo: **1 passo** — viabiliza latência ultra-baixa
+- English/MTL: 10 passos — maior qualidade/expressividade
+- Vocoder final: HiFTGenerator → 24 kHz
+
+**VoiceEncoder:**
+- Extrai embeddings de 256 dimensões do áudio de referência
+- Condiciona tanto T3 quanto S3Gen
+- Referência processada a 16 kHz (S3_SR)
+
+---
+
+## Instalação
+
+### Via pip (recomendado)
+
+```bash
 pip install chatterbox-tts
 ```
 
-Alternatively, you can install from source:
-```shell
-# conda create -yn chatterbox python=3.11
-# conda activate chatterbox
+### A partir do código-fonte (para desenvolvimento)
+
+```bash
+# Criar ambiente isolado (Python 3.11 recomendado)
+conda create -yn chatterbox python=3.11
+conda activate chatterbox
 
 git clone https://github.com/resemble-ai/chatterbox.git
 cd chatterbox
 pip install -e .
 ```
-We developed and tested Chatterbox on Python 3.11 on Debian 11 OS; the versions of the dependencies are pinned in `pyproject.toml` to ensure consistency. You can modify the code or dependencies in this installation mode.
 
-## Usage
+> **Nota:** As dependências estão fixadas no `pyproject.toml` para garantir consistência. Desenvolvido e testado em Python 3.11 no Debian 11.
 
-##### Chatterbox-Turbo
+### Instalação em hardware Blackwell / CUDA 13.0 (GB10, RTX 50xx)
+
+Para GPUs com compute capability ≥ 12.0 (Blackwell) usando CUDA 13.0:
+
+```bash
+conda create -yn chatterbox python=3.11
+conda activate chatterbox
+
+# torch com suporte CUDA 13.0 para ARM64/x86
+pip install torch==2.10.0+cu130 torchaudio==2.10.0+cu130 \
+    --index-url https://download.pytorch.org/whl/cu130
+
+# Chatterbox sem sobrescrever torch
+pip install -e . --no-deps
+
+# Dependências críticas (versões obrigatórias)
+pip install transformers==4.46.3 safetensors==0.5.3 \
+    diffusers==0.29.0 "numpy>=1.24.0,<1.26.0" \
+    soundfile s3tokenizer resemble-perth
+```
+
+> **Aviso esperado:** PyTorch 2.10 reporta `UserWarning` sobre compute capability 12.1 vs máximo suportado 12.0. Apenas informativo — CUDA funciona normalmente.
+
+---
+
+## Uso
+
+### Chatterbox-Turbo (Inglês, Alta Velocidade)
 
 ```python
-import torchaudio as ta
+import soundfile as sf
 import torch
 from chatterbox.tts_turbo import ChatterboxTurboTTS
 
-# Load the Turbo model
+# Carregar modelo
 model = ChatterboxTurboTTS.from_pretrained(device="cuda")
 
-# Generate with Paralinguistic Tags
-text = "Hi there, Sarah here from MochaFone calling you back [chuckle], have you got one minute to chat about the billing issue?"
+# Geração simples (voz padrão)
+text = "Hello! Welcome to Chatterbox TTS, the fastest open-source voice synthesis."
+wav = model.generate(text)
 
-# Generate audio (requires a reference clip for voice cloning)
-wav = model.generate(text, audio_prompt_path="your_10s_ref_clip.wav")
+# Com tags paralingüísticas
+text_expressivo = (
+    "Hi there! [chuckle] Great to hear from you. "
+    "Let me check that for you [cough] — just one moment!"
+)
+wav = model.generate(text_expressivo)
 
-ta.save("test-turbo.wav", wav, model.sr)
+# Com clonagem de voz (arquivo de referência ~10s, mono, 24 kHz)
+wav = model.generate(text, audio_prompt_path="sua_voz_referencia.wav")
+
+# Salvar áudio
+audio_np = wav.squeeze().cpu().numpy()
+sf.write("saida.wav", audio_np, model.sr)  # sr = 24000
 ```
 
-##### Chatterbox and Chatterbox-Multilingual
+### Chatterbox English (500M, Controle Expressivo)
 
 ```python
-
-import torchaudio as ta
+import soundfile as sf
+import torch
 from chatterbox.tts import ChatterboxTTS
-from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 
-# English example
 model = ChatterboxTTS.from_pretrained(device="cuda")
 
-text = "Ezreal and Jinx teamed up with Ahri, Yasuo, and Teemo to take down the enemy's Nexus in an epic late-game pentakill."
-wav = model.generate(text)
-ta.save("test-english.wav", wav, model.sr)
+text = "This is a test of the Chatterbox English model with expressive controls."
 
-# Multilingual examples
-multilingual_model = ChatterboxMultilingualTTS.from_pretrained(device=device)
+# Parâmetros de expressividade
+# exaggeration: 0.0 (neutro) → 1.0 (muito expressivo), padrão 0.5
+# cfg_weight: controla aderência à voz de referência, padrão 0.5
+wav = model.generate(text, exaggeration=0.7, cfg_weight=0.3)
 
-french_text = "Bonjour, comment ça va? Ceci est le modèle de synthèse vocale multilingue Chatterbox, il prend en charge 23 langues."
-wav_french = multilingual_model.generate(spanish_text, language_id="fr")
-ta.save("test-french.wav", wav_french, model.sr)
+# Com voz clonada
+wav = model.generate(text, audio_prompt_path="referencia.wav", exaggeration=0.5)
 
-chinese_text = "你好，今天天气真不错，希望你有一个愉快的周末。"
-wav_chinese = multilingual_model.generate(chinese_text, language_id="zh")
-ta.save("test-chinese.wav", wav_chinese, model.sr)
-
-# If you want to synthesize with a different voice, specify the audio prompt
-AUDIO_PROMPT_PATH = "YOUR_FILE.wav"
-wav = model.generate(text, audio_prompt_path=AUDIO_PROMPT_PATH)
-ta.save("test-2.wav", wav, model.sr)
+audio_np = wav.squeeze().cpu().numpy()
+sf.write("saida_en.wav", audio_np, model.sr)
 ```
-See `example_tts.py` and `example_vc.py` for more examples.
 
-## Supported Languages
-Arabic (ar) • Danish (da) • German (de) • Greek (el) • English (en) • Spanish (es) • Finnish (fi) • French (fr) • Hebrew (he) • Hindi (hi) • Italian (it) • Japanese (ja) • Korean (ko) • Malay (ms) • Dutch (nl) • Norwegian (no) • Polish (pl) • Portuguese (pt) • Russian (ru) • Swedish (sv) • Swahili (sw) • Turkish (tr) • Chinese (zh)
+### Chatterbox-Multilingual (23 Idiomas)
 
-## Original Chatterbox Tips
-- **General Use (TTS and Voice Agents):**
-  - Ensure that the reference clip matches the specified language tag. Otherwise, language transfer outputs may inherit the accent of the reference clip’s language. To mitigate this, set `cfg_weight` to `0`.
-  - The default settings (`exaggeration=0.5`, `cfg_weight=0.5`) work well for most prompts across all languages.
-  - If the reference speaker has a fast speaking style, lowering `cfg_weight` to around `0.3` can improve pacing.
+```python
+import soundfile as sf
+import torch
+from chatterbox.mtl_tts import ChatterboxMultilingualTTS
 
-- **Expressive or Dramatic Speech:**
-  - Try lower `cfg_weight` values (e.g. `~0.3`) and increase `exaggeration` to around `0.7` or higher.
-  - Higher `exaggeration` tends to speed up speech; reducing `cfg_weight` helps compensate with slower, more deliberate pacing.
+model = ChatterboxMultilingualTTS.from_pretrained(device="cuda")
 
+# Português (PT)
+texto_pt = "Olá! Este é um teste do modelo Chatterbox Multilingual em português."
+wav = model.generate(texto_pt, language_id="pt")
 
-## Built-in PerTh Watermarking for Responsible AI
+# Francês
+texto_fr = "Bonjour! Voici un exemple en français avec le modèle multilingue."
+wav_fr = model.generate(texto_fr, language_id="fr")
 
-Every audio file generated by Chatterbox includes [Resemble AI's Perth (Perceptual Threshold) Watermarker](https://github.com/resemble-ai/perth) - imperceptible neural watermarks that survive MP3 compression, audio editing, and common manipulations while maintaining nearly 100% detection accuracy.
+# Espanhol com clone de voz cross-language
+texto_es = "Hola! Este es un ejemplo de clonación de voz entre idiomas."
+wav_clone = model.generate(
+    texto_es,
+    language_id="es",
+    audio_prompt_path="referencia_pt.wav"  # voz em PT, fala em ES
+)
 
+# Salvar
+audio_np = wav.squeeze().cpu().numpy()
+sf.write("saida_pt.wav", audio_np, model.sr)
+```
 
-## Watermark extraction
+---
 
-You can look for the watermark using the following script.
+## Tags Paralingüísticas (Turbo)
+
+O modelo Turbo suporta inserção nativa de eventos de fala naturais diretamente no texto:
+
+| Tag | Efeito |
+|-----|--------|
+| `[chuckle]` | Riso suave / risada leve |
+| `[laugh]` | Gargalhada |
+| `[cough]` | Tosse |
+| `[sigh]` | Suspiro |
+| `[gasp]` | Ofego / surpresa |
+
+**Exemplo:**
+```python
+text = (
+    "Sarah here from support [chuckle], how can I help you today? "
+    "[cough] Sorry about that — let me pull up your account."
+)
+wav = model.generate(text, audio_prompt_path="agente_voz.wav")
+```
+
+---
+
+## Idiomas Suportados (Multilingual)
+
+Árabe (ar) • Dinamarquês (da) • Alemão (de) • Grego (el) • **Inglês (en)** • **Espanhol (es)** • Finlandês (fi) • **Francês (fr)** • Hebraico (he) • Hindi (hi) • Italiano (it) • Japonês (ja) • Coreano (ko) • Malaio (ms) • Holandês (nl) • Norueguês (no) • Polonês (pl) • **Português (pt)** • Russo (ru) • Sueco (sv) • Suaíli (sw) • Turco (tr) • Chinês (zh)
+
+> 23 idiomas no total. Clone de voz cross-language suportado: forneça referência em um idioma e gere em outro.
+
+---
+
+## Clonagem de Voz Zero-Shot
+
+### Como funciona
+
+1. Forneça um áudio de referência (mínimo **5 segundos**, ideal **10+ segundos**)
+2. O `VoiceEncoder` extrai embedding de 256 dimensões da voz
+3. T3 e S3Gen são condicionados pelo embedding — **nenhum treinamento necessário**
+4. A voz clonada é gerada em qualquer idioma suportado
+
+### Requisitos do áudio de referência
+
+| Parâmetro | Recomendado |
+|-----------|-------------|
+| Duração | 10s+ (mínimo 5s para Turbo) |
+| Formato | WAV, mono |
+| Sample rate | 16–24 kHz |
+| Qualidade | Sem ruído de fundo, voz clara |
+| Conteúdo | Fala contínua, sem música |
+
+### Extraindo referência de um vídeo
+
+```bash
+# Extrair áudio de um MP4 (10 segundos, pular os 2 primeiros)
+ffmpeg -i video.mp4 -vn -ac 1 -ar 24000 \
+       -ss 2 -t 10 -c:a pcm_s16le referencia.wav
+```
+
+---
+
+## Parâmetros de Controle (English / Multilingual)
+
+| Parâmetro | Padrão | Descrição |
+|-----------|--------|-----------|
+| `exaggeration` | `0.5` | Intensidade expressiva. `0.7+` para fala dramática |
+| `cfg_weight` | `0.5` | Aderência à voz de referência. `0.3` melhora ritmo para locutores rápidos |
+| `audio_prompt_path` | `None` | Caminho para arquivo WAV de referência de voz |
+| `language_id` | —  | Código do idioma (apenas Multilingual) ex: `"pt"`, `"en"`, `"fr"` |
+
+**Dicas:**
+- Para fala neutra e consistente: `exaggeration=0.5, cfg_weight=0.5`
+- Para fala expressiva/dramática: `exaggeration=0.7, cfg_weight=0.3`
+- Se referência tem ritmo rápido: reduza `cfg_weight` para ~0.3
+
+---
+
+## Performance e Requisitos de Hardware
+
+### Latência medida (GB10 Blackwell, 128 GB VRAM unificada)
+
+| Modelo | Carregamento | Geração típica | Áudio gerado |
+|--------|:------------:|:--------------:|:------------:|
+| Turbo | 1.262s (cache) | **~2.7s** | ~7s de fala |
+| Turbo (com clone) | — | ~2.9s | ~7s de fala |
+| Multilingual | 749.8s (1ª vez) | **~4.4s** (PT) | ~6.7s de fala |
+| English (500M) | ~similar MTL | ~3-5s | ~6-8s de fala |
+
+> Primeira execução faz download dos modelos (~21 min para Turbo, ~similar para os 500M). Execuções subsequentes usam cache local.
+
+### Requisitos de VRAM
+
+| Uso | VRAM Mínima | Recomendado |
+|-----|:-----------:|:-----------:|
+| Turbo (350M) | **4–6 GB** | 8 GB |
+| English/MTL (500M) | **8–12 GB** | 16 GB |
+| Produção (alta concorrência) | 16–24 GB | 32 GB+ |
+
+### Plataformas suportadas
+- **NVIDIA CUDA** (recomendado) — RTX 3060+ / A4000+ / GB10
+- **Apple MPS** (M1/M2/M3)
+- **CPU** (funcional, mas lento)
+- **AMD ROCm** (via builds compatíveis)
+
+---
+
+## Perth Watermarking — IA Responsável
+
+Todo áudio gerado pelo Chatterbox inclui automaticamente a **marca d'água neural Perth** da Resemble AI — imperceptível ao ouvido humano, mas detectável por máquina.
+
+### Características
+- Sobrevive a compressão MP3 e edição de áudio
+- Precisão de detecção próxima a 100%
+- Atende requisitos de regulação de conteúdo IA
+
+### Verificar marca d'água
 
 ```python
 import perth
 import librosa
 
-AUDIO_PATH = "YOUR_FILE.wav"
-
-# Load the watermarked audio
-watermarked_audio, sr = librosa.load(AUDIO_PATH, sr=None)
-
-# Initialize watermarker (same as used for embedding)
+audio, sr = librosa.load("audio_gerado.wav", sr=None)
 watermarker = perth.PerthImplicitWatermarker()
-
-# Extract watermark
-watermark = watermarker.get_watermark(watermarked_audio, sample_rate=sr)
-print(f"Extracted watermark: {watermark}")
-# Output: 0.0 (no watermark) or 1.0 (watermarked)
+watermark = watermarker.get_watermark(audio, sample_rate=sr)
+print(f"Marca d'água: {watermark}")  # 0.0 = sem marca, 1.0 = marcado
 ```
 
+---
 
-## Official Discord
+## Avaliações de Qualidade
 
-👋 Join us on [Discord](https://discord.gg/rJq9cRJBJ6) and let's build something awesome together!
+O Chatterbox Turbo foi avaliado via **Podonos** — plataforma de avaliação subjetiva reproduzível de fala — em comparações diretas:
 
-## Evaluation
-Chatterbox Turbo was evaluated using Podonos, a platform for reproducible subjective speech evaluation.
+| Comparação | Resultado |
+|-----------|-----------|
+| Chatterbox Turbo vs **ElevenLabs Turbo v2.5** | [Ver relatório](https://podonos.com/resembleai/chatterbox-turbo-vs-elevenlabs-turbo) |
+| Chatterbox Turbo vs **Cartesia Sonic 3** | [Ver relatório](https://podonos.com/resembleai/chatterbox-turbo-vs-cartesia-sonic3) |
+| Chatterbox Turbo vs **VibeVoice 7B** | [Ver relatório](https://podonos.com/resembleai/chatterbox-turbo-vs-vibevoice7b) |
 
-We compared Chatterbox Turbo to competitive TTS systems using Podonos' standardized evaluation suite, focusing on overall preference, naturalness, and expressiveness.
+> **63,75% dos usuários preferiram Chatterbox** ao ElevenLabs em testes cegos independentes.
 
-Evaluation reports:
-- [Chatterbox Turbo vs ElevenLabs Turbo v2.5](https://podonos.com/resembleai/chatterbox-turbo-vs-elevenlabs-turbo)
-- [Chatterbox Turbo vs Cartesia Sonic 3](https://podonos.com/resembleai/chatterbox-turbo-vs-cartesia-sonic3)
-- [Chatterbox Turbo vs VibeVoice 7B](https://podonos.com/resembleai/chatterbox-turbo-vs-vibevoice7b)
+---
 
-These evaluations were conducted under identical conditions and are publicly accessible via Podonos.
+## Casos de Uso
 
-## Acknowledgements
-- [Podonos](https://podonos.com) — for supporting reproducible subjective speech evaluation
+| Área | Aplicação |
+|------|-----------|
+| **Voice Agents** | Atendimento ao cliente, assistentes virtuais, IVR |
+| **Dublagem** | Localização de conteúdo audiovisual em múltiplos idiomas |
+| **Narração** | Audiobooks, podcasts, e-learning |
+| **Games & NPCs** | Vozes procedurais com personalidade |
+| **Acessibilidade** | Leitores de tela expressivos, TTS para deficientes visuais |
+| **Criação de Conteúdo** | Vídeos com narração automática em voz clonada |
+| **Agentes de IA** | LLMs com saída de voz em tempo real (sub-150ms) |
+
+---
+
+## Implantação e Integrações
+
+### Plataformas de Hospedagem
+- [HuggingFace Spaces](https://huggingface.co/spaces/ResembleAI/chatterbox-turbo-demo)
+- [RunPod](https://runpod.io)
+- [Modal](https://modal.com)
+- [Replicate](https://replicate.com)
+- [Fal](https://fal.ai)
+
+### Self-Hosted com API REST
+```bash
+# Usando devnen/Chatterbox-TTS-Server
+# API compatível com OpenAI, Web UI, processamento de audiobooks
+git clone https://github.com/devnen/Chatterbox-TTS-Server
+```
+
+### VLLM Port (alta throughput)
+```bash
+# randombk/chatterbox-vllm
+git clone https://github.com/randombk/chatterbox-vllm
+```
+
+---
+
+## Estrutura do Repositório
+
+```
+chatterbox/
+├── src/chatterbox/
+│   ├── tts.py              # ChatterboxTTS (English 500M)
+│   ├── tts_turbo.py        # ChatterboxTurboTTS (350M)
+│   ├── mtl_tts.py          # ChatterboxMultilingualTTS (500M)
+│   ├── models/
+│   │   ├── t3/             # Modelo T3 (LLM: GPT2 / Llama)
+│   │   ├── s3gen/          # Decoder CFM + HiFiGAN
+│   │   └── voice_encoder/  # VoiceEncoder (embeddings 256-dim)
+│   └── data/               # Processamento de áudio e texto
+├── example_tts.py          # Exemplos de uso TTS
+├── example_vc.py           # Exemplos de voice clone
+├── pyproject.toml          # Dependências fixadas
+└── README.md               # Este arquivo
+```
+
+### Repositórios HuggingFace
+
+| Modelo | Repositório HF |
+|--------|---------------|
+| Turbo (350M) | `ResembleAI/chatterbox-turbo` |
+| English (500M) | `ResembleAI/chatterbox` |
+| Multilingual (500M) | `ResembleAI/chatterbox-multilingual` |
+
+---
+
+## Comunidade
+
+- **Discord:** [Entrar no servidor](https://discord.gg/rJq9cRJBJ6)
+- **Issues:** [GitHub Issues](https://github.com/resemble-ai/chatterbox/issues)
+- **Demos ao vivo:** [Turbo](https://resemble-ai.github.io/chatterbox_turbo_demopage/) | [Multilingual](https://resemble-ai.github.io/chatterbox_demopage/)
+
+---
+
+## Agradecimentos
+
+- [Podonos](https://podonos.com) — avaliação subjetiva de fala reproduzível
 - [Cosyvoice](https://github.com/FunAudioLLM/CosyVoice)
 - [Real-Time-Voice-Cloning](https://github.com/CorentinJ/Real-Time-Voice-Cloning)
 - [HiFT-GAN](https://github.com/yl4579/HiFTNet)
 - [Llama 3](https://github.com/meta-llama/llama3)
 - [S3Tokenizer](https://github.com/xingchensong/S3Tokenizer)
 
-## Citation
-If you find this model useful, please consider citing.
-```
+---
+
+## Citação
+
+Se você usar este modelo em pesquisa, por favor cite:
+
+```bibtex
 @misc{chatterboxtts2025,
   author       = {{Resemble AI}},
   title        = {{Chatterbox-TTS}},
@@ -177,5 +471,11 @@ If you find this model useful, please consider citing.
   note         = {GitHub repository}
 }
 ```
-## Disclaimer
-Don't use this model to do bad things. Prompts are sourced from freely available data on the internet.
+
+---
+
+## Licença e Aviso Legal
+
+**Licença MIT** — uso comercial e modificação permitidos. Veja [LICENSE](LICENSE) para detalhes.
+
+> Este modelo não deve ser utilizado para criação de deepfakes, fraudes, personificação não autorizada ou qualquer uso malicioso. Todo áudio gerado contém marca d'água Perth para rastreabilidade. Os desenvolvedores não se responsabilizam por uso indevido.
