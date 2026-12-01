@@ -1,3 +1,5 @@
+**Idiomas:** [Português](README.pt.md)
+
 ![Chatterbox Turbo Image](./Chatterbox-Turbo.jpg)
 
 # Chatterbox TTS
