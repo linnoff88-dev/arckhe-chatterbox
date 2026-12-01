@@ -1,4 +1,4 @@
-**Idiomas:** [Português](README.pt.md)
+[![arckhe-chatterbox — ARCKHÉ AI](capa/capa.png)](https://linnoff88-dev.github.io/arckhe-chatterbox/)
 
 ![Chatterbox Turbo Image](./Chatterbox-Turbo.jpg)
 
@@ -450,7 +450,7 @@ O Turbo possui versão ONNX no HuggingFace, adequada para deployment em hardware
 
 ```
 chatterbox/
-├── src/chatterbox/
+├── src/arckhe-chatterbox/
 │   ├── tts.py              # ChatterboxTTS (English 500M)
 │   ├── tts_turbo.py        # ChatterboxTurboTTS (350M)
 │   ├── mtl_tts.py          # ChatterboxMultilingualTTS (500M)
@@ -478,7 +478,7 @@ chatterbox/
 ## Comunidade
 
 - **Discord:** [Entrar no servidor](https://discord.gg/rJq9cRJBJ6)
-- **Issues:** [GitHub Issues](https://github.com/resemble-ai/chatterbox/issues)
+- **Issues:** [GitHub Issues](https://github.com/resemble-ai/arckhe-chatterbox/issues)
 - **Demos ao vivo:** [Turbo](https://resemble-ai.github.io/chatterbox_turbo_demopage/) | [Multilingual](https://resemble-ai.github.io/chatterbox_demopage/)
 
 ---
